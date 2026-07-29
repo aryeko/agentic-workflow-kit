@@ -57,7 +57,7 @@
     "pack:dry-run": "pnpm build && pnpm pack --dry-run"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "commander": "^15.0.0",
     "gray-matter": "^4.0.3",
     "mdast-util-to-string": "^4.0.0",
