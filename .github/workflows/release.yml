@@ -43,7 +43,7 @@ jobs:
       # (createGithubReleases defaults to true). No NPM_TOKEN — needs a public repo +
       # npm >= 11.5.1 (bundled with Node 24); provenance attestations are automatic.
       - name: Create release PR or publish to npm
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           commitMode: github-api
           version: pnpm version-packages
