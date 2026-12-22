@@ -19,7 +19,7 @@ install_node_runtime() {
   fi
 
   # shellcheck source=/dev/null
-  . "$NVM_DIR/nvm.sh"
+  . "$NVM_DIR/nvm.sh" --no-use
   nvm install "$NODE_MAJOR"
   nvm alias default "$NODE_MAJOR"
   nvm use "$NODE_MAJOR"
@@ -38,6 +38,6 @@ persist_node_runtime() {
 
 load_node_runtime() {
   # shellcheck source=/dev/null
-  . "$NVM_DIR/nvm.sh"
+  . "$NVM_DIR/nvm.sh" --no-use
   nvm use "$NODE_MAJOR"
 }
