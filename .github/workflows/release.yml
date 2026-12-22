@@ -18,40 +18,38 @@ jobs:
     steps:
       # Mint an installation token so the version PR is authored by the release App
       # (not the default GITHUB_TOKEN, whose events do not trigger CI on the version PR).
-      - uses: actions/create-github-app-token@v3
+      - uses: actions/create-github-app-token@v3.5.0
         id: app-token
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_KEY }}
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6.1.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # changesets/action publishes to npm via OIDC and creates GitHub Releases
-      # (createGithubReleases defaults to true). No NPM_TOKEN — needs a public repo +
-      # npm >= 11.5.1 (bundled with Node 24); provenance attestations are automatic.
+      # Changesets publishes to npm using OIDC trusted publishing and creates GitHub Releases.
+      # The npm bundled with Node.js 26 supports trusted publishing and provenance.
       - name: Create release PR or publish to npm
-        uses: changesets/action@v1
+        uses: changesets/action@v2.2.0
         with:
-          commitMode: github-api
-          version: pnpm version-packages
-          publish: pnpm release
-          commit: "chore: version packages"
-          title: "chore: version packages"
+          github-token: ${{ steps.app-token.outputs.token }}
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           # Force OIDC trusted publishing by leaving the npm token envs empty.
           NODE_AUTH_TOKEN: ""
           NPM_TOKEN: ""

@@ -7,13 +7,7 @@ const DEFAULT_CONFIG_PATH = '.workflow/config.yaml';
 const SEMVER_PATTERN = /^(\d+)\.(\d+)\.(\d+)$/;
 
 export type WorkflowConfigCompatibilityStatus =
-  | 'current'
-  | 'legacy-upgradeable'
-  | 'supported-stale'
-  | 'unsupported-old'
-  | 'unsupported-new'
-  | 'invalid'
-  | 'missing';
+  'current' | 'legacy-upgradeable' | 'supported-stale' | 'unsupported-old' | 'unsupported-new' | 'invalid' | 'missing';
 
 export interface WorkflowConfigCompatibility {
   status: WorkflowConfigCompatibilityStatus;

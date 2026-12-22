@@ -116,17 +116,7 @@ export interface AbortRunInput {
 }
 
 export type WorkflowRunEventTopic =
-  | 'run'
-  | 'tracker'
-  | 'story'
-  | 'child'
-  | 'review'
-  | 'pr'
-  | 'merge'
-  | 'budget'
-  | 'control'
-  | 'error'
-  | 'debug';
+  'run' | 'tracker' | 'story' | 'child' | 'review' | 'pr' | 'merge' | 'budget' | 'control' | 'error' | 'debug';
 export type WorkflowRunEventLevel = 'debug' | 'info' | 'warn' | 'error';
 
 export interface WorkflowRunEventQuery {
