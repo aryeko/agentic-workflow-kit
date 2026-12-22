@@ -5,7 +5,7 @@ is put together, read [docs/architecture.md](docs/architecture.md) first.
 
 ## Prerequisites
 
-- **pnpm 11.5.1** (pinned via `packageManager`) and **Node 24+**.
+- **Node.js 26** (selected by `.nvmrc`) and **pnpm 12.30.1** (pinned via `packageManager`).
 
 ```bash
 pnpm install

@@ -8,12 +8,10 @@ import type { ResolvedWorkflowConfig, WorkflowStory } from '../types.js';
 import { parseTrackerStories, updateTrackerStoryRow } from './markdownTracker.js';
 
 export type TrackerClaimResult =
-  | { ok: true; story: WorkflowStory }
-  | { ok: false; reason: string; story?: WorkflowStory };
+  { ok: true; story: WorkflowStory } | { ok: false; reason: string; story?: WorkflowStory };
 
 export type TrackerReleaseResult =
-  | { ok: true; fromStatus: string; toStatus: string }
-  | { ok: false; reason: string; story?: WorkflowStory };
+  { ok: true; fromStatus: string; toStatus: string } | { ok: false; reason: string; story?: WorkflowStory };
 
 const CLAIM_LOCK_TIMEOUT_MS = 5000;
 const CLAIM_LOCK_STALE_AFTER_MS = 5 * 60 * 1000;

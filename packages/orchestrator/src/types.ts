@@ -1,12 +1,7 @@
 export type OrchestratorDriver = 'codex-mcp';
 export type AgentDriver = 'codex-mcp' | 'inline';
 export type AgentTaskType =
-  | 'implementStory'
-  | 'prePrReview'
-  | 'planTrack'
-  | 'analyzeRun'
-  | 'recoverRun'
-  | 'migrateTracker';
+  'implementStory' | 'prePrReview' | 'planTrack' | 'analyzeRun' | 'recoverRun' | 'migrateTracker';
 export type AgentBudgetAction = 'warn' | 'stop-new-launches' | 'checkpoint-stop' | 'abort';
 
 export type RunStatus = 'aborted' | 'aborting' | 'blocked' | 'complete' | 'dry-run' | 'running' | 'supervision_lost';
@@ -72,12 +67,7 @@ export interface ActiveChildRun {
 }
 
 export type ChildLaunchStatus =
-  | 'requested'
-  | 'launched'
-  | 'awaiting_review'
-  | 'startup_failed'
-  | 'settled'
-  | 'supervision_lost';
+  'requested' | 'launched' | 'awaiting_review' | 'startup_failed' | 'settled' | 'supervision_lost';
 
 /**
  * Canonical pre-PR review verdict vocabulary. `PASS` ~ approve, `BLOCK` ~ request-changes.
@@ -121,13 +111,7 @@ export interface PrePrReviewAwaitingMarker {
   verification?: VerificationEvidence[];
 }
 export type ChildProgressSource =
-  | 'codex-event'
-  | 'session-linked'
-  | 'mcp-progress'
-  | 'session-log'
-  | 'git'
-  | 'pr'
-  | 'structured';
+  'codex-event' | 'session-linked' | 'mcp-progress' | 'session-log' | 'git' | 'pr' | 'structured';
 
 export interface VerificationEvidence {
   command: string | null;
@@ -137,14 +121,7 @@ export interface VerificationEvidence {
 }
 
 export type GithubCheckConclusion =
-  | 'success'
-  | 'failure'
-  | 'cancelled'
-  | 'skipped'
-  | 'neutral'
-  | 'timed_out'
-  | 'action_required'
-  | 'unknown';
+  'success' | 'failure' | 'cancelled' | 'skipped' | 'neutral' | 'timed_out' | 'action_required' | 'unknown';
 
 export interface GithubCheckEvidence {
   command: string | null;
@@ -468,8 +445,7 @@ export type WorkflowCommand =
   | { kind: 'mcp-check'; overrides: CliOverrides };
 
 export type WorkflowRunPreviewTarget =
-  | { type: 'story'; trackId?: string; storyId: string }
-  | { type: 'track'; trackId?: string; mode: 'eligible' };
+  { type: 'story'; trackId?: string; storyId: string } | { type: 'track'; trackId?: string; mode: 'eligible' };
 
 export interface WorkflowStory {
   id: string;

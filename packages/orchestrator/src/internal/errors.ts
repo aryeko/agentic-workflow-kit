@@ -1,9 +1,5 @@
 export type WorkflowApiErrorCode =
-  | 'CONFIG_INVALID'
-  | 'TRACKER_INVALID'
-  | 'STORY_NOT_ELIGIBLE'
-  | 'RUN_NOT_FOUND'
-  | 'INTERNAL_ERROR';
+  'CONFIG_INVALID' | 'TRACKER_INVALID' | 'STORY_NOT_ELIGIBLE' | 'RUN_NOT_FOUND' | 'INTERNAL_ERROR';
 
 interface WorkflowKitErrorOptions {
   retryable?: boolean;

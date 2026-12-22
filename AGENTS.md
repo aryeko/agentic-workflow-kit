@@ -40,7 +40,7 @@ The shared contract:
 
 ## Build and verification
 
-Use pnpm 11.5.1 (pinned by `packageManager`).
+Use Node.js 26 (selected by `.nvmrc`) and pnpm 12.30.1 (pinned by `packageManager`).
 
 ```bash
 pnpm install

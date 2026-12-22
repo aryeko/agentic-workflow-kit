@@ -26,7 +26,7 @@ function run(command: string, args: string[]): string {
   });
 }
 
-describe.sequential('publish readiness smoke', () => {
+describe('publish readiness smoke', { concurrent: false }, () => {
   beforeEach(() => {
     removeDist();
   });
