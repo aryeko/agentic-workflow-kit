@@ -1,5 +1,11 @@
 # @agentic-workflow-kit/orchestrator
 
+## 0.7.1
+
+### Patch Changes
+
+- 33fbc87: Refresh the orchestrator runtime dependencies, including the MCP SDK, CLI parser, and retry and timeout utilities.
+
 ## 0.7.0
 
 ### Minor Changes
